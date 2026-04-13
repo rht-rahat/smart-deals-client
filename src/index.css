@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark;
+  themes: light --default;
+ }
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --color-primary: #632EE3;
+  --color-secondary: teal;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+}
+
+.btn-gradient {
+  @apply text-white bg-linear-to-br from-[#632EE3] to-[#9F62F2] border-none;
+}
+
+.bg{
+   @apply text-white bg-linear-to-br from-[#632EE3] to-[#9F62F2] border-none;
+}
+
+.text-gradient {
+  @apply bg-linear-to-r from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent;
+}
