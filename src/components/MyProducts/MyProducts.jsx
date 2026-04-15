@@ -7,7 +7,11 @@ const MyProducts = () => {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/products?email=${user?.email}`)
+    fetch(`http://localhost:3000/products?email=${user?.email}`, {
+      headers: {
+        authorization: `Bearer ${user?.accessToken}`
+      }
+    })
       .then((res) => res.json())
       .then((data) => {
         console.log(data);

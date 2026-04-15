@@ -1,4 +1,4 @@
-import React, { use, useState } from "react";
+import React, { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import Navbar from "../Navbar/Navbar";
 import Swal from "sweetalert2";
@@ -6,9 +6,9 @@ import { AuthContext } from "../../context/AuthContext";
 import { IoEyeOffOutline, IoEyeOutline } from "react-icons/io5";
 
 const Login = () => {
-  const {  signInGoogle, singInUser } = use(AuthContext);
-  const [toggle, setToggle] = useState(true)
-  const navigate = useNavigate()
+  const { signInGoogle, singInUser } = useContext(AuthContext);
+  const [toggle, setToggle] = useState(true);
+  const navigate = useNavigate();
   // console.log(user);
 
   const handleLoginWithEmailAndPassword = (e) => {
@@ -36,13 +36,15 @@ const Login = () => {
           })
             .then((result) => result.json())
             .then((data) => {
-              console.log("after patch",data);
-              navigate("/")
+              console.log("after patch", data);
+              navigate("/");
               if (data.modifiedCount) {
                 Swal.fire({
-                  title: "Successfully Create Account",
+                  position: "center",
                   icon: "success",
-                  draggable: true,
+                  title: "Successfully log in",
+                  showConfirmButton: false,
+                  timer: 1500,
                 });
               }
             });
@@ -56,24 +58,27 @@ const Login = () => {
           // footer: '<a href="#">Why do I have this issue?</a>',
         });
       });
-
   };
 
   const handleGoogleSignUp = () => {
     signInGoogle()
       .then((result) => {
-        console.log(result.user);
+        // console.log(result.user);
+        setTimeout(() => {
+          navigate("/");
+        }, 1000);
         Swal.fire({
-          title: "Successfully Login",
+          position: "center",
           icon: "success",
-          draggable: true,
+          title: "Your Login In Successfully",
+          showConfirmButton: false,
+          timer: 1500,
         });
-        navigate("/")
 
         const newUser = {
-          name: result.user.displayName,
-          email: result.user.email,
-          image: result.user.photoURL,
+          name: result?.user.displayName,
+          email: result?.user.email,
+          image: result?.user.photoURL,
           lastSignInTime: result?.user?.metadata?.lastSignInTime,
         };
 
@@ -133,13 +138,22 @@ const Login = () => {
               <label className="label text-sm text-[#001931]">Password</label>
               <div className="relative">
                 <input
-                type={toggle ? "password" : "text"}
-                name="password"
-                className="input w-full "
-                placeholder="********"
-
-              />
-              <button onClick={() => setToggle(!toggle)} type="button" className="absolute right-2 top-3">{toggle ?<IoEyeOutline size={18} /> : <IoEyeOffOutline size={18}/>}</button>
+                  type={toggle ? "password" : "text"}
+                  name="password"
+                  className="input w-full "
+                  placeholder="********"
+                />
+                <button
+                  onClick={() => setToggle(!toggle)}
+                  type="button"
+                  className="absolute right-2 top-3"
+                >
+                  {toggle ? (
+                    <IoEyeOutline size={18} />
+                  ) : (
+                    <IoEyeOffOutline size={18} />
+                  )}
+                </button>
               </div>
             </div>
             <p className="text-[#001931]/60">

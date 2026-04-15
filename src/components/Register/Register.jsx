@@ -80,12 +80,23 @@ const Register = () => {
     signInGoogle()
       .then((result) => {
         console.log(result);
-        navigate("/");
+        setTimeout(() => {
+          navigate("/");
+          return result.reload()
+        }, 1000);
+
+        Swal.fire({
+          position: "center",
+          icon: "success",
+          title: "Successfully Create Account",
+          showConfirmButton: false,
+          timer: 1500,
+        });
 
         const newUser = {
-          name: result.user.displayName,
-          email: result.user.email,
-          image: result.user.photoURL,
+          name: result?.user.displayName,
+          email: result?.user.email,
+          image: result?.user.photoURL,
           lastSignInTime: result?.user?.metadata?.lastSignInTime,
           creationTime: result?.user?.metadata?.creationTime,
         };
@@ -166,7 +177,17 @@ const Register = () => {
                   className="input w-full"
                   placeholder="********"
                 />
-                <button onClick={()=> setToggle(!toggle)} type="button" className="absolute top-3 right-2">{toggle ? <IoEyeOutline size={18} /> : <IoEyeOffOutline size={18} />}</button>
+                <button
+                  onClick={() => setToggle(!toggle)}
+                  type="button"
+                  className="absolute top-3 right-2"
+                >
+                  {toggle ? (
+                    <IoEyeOutline size={18} />
+                  ) : (
+                    <IoEyeOffOutline size={18} />
+                  )}
+                </button>
               </div>
             </div>
             <p className="text-[#001931]/60">

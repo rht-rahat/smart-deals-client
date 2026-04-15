@@ -1,10 +1,12 @@
-import React, { use } from "react";
+import React, { useContext } from "react";
 import { Link, NavLink } from "react-router";
 import { AuthContext } from "../../context/AuthContext";
 import Swal from "sweetalert2";
 
 const Navbar = () => {
-  const { user, loading, logOut } = use(AuthContext);
+  const { user, loading, logOut } = useContext(AuthContext);
+
+  console.log("image", user?.photoURL);
 
   // if (loading) {
   //   return <span className="loading loading-bars loading-xl"></span>;
@@ -117,12 +119,17 @@ const Navbar = () => {
                 role="button"
                 className="btn btn-ghost btn-circle avatar"
               >
-                <div className="w-10 rounded-full">
-                  <img
-                    alt="Tailwind CSS Navbar component"
-                    src={user?.photoURL}
-                  />
-                </div>
+                {user?.photoURL ? (
+                  <div className="w-10 rounded-full">
+                    <img alt="user_photos" src={user?.photoURL} />
+                  </div>
+                ) : (
+                  <div className="avatar avatar-placeholder">
+                    <div className="bg-primary text-neutral-content w-8 rounded-full">
+                      <span className="text-lg">{user?.displayName?.charAt(0).toUpperCase()}</span>
+                    </div>
+                  </div>
+                )}
               </div>
               <ul
                 tabIndex="-1"

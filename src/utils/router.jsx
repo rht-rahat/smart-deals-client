@@ -23,7 +23,8 @@ export const router = createBrowserRouter([
       {
         path: "allProducts",
         loader: () => fetch("http://localhost:3000/products").then(res => res.json()),
-        Component: AllProducts
+        Component: AllProducts,
+        hydrateFallbackElement: "loading..."
       },
       {
         path: "product/:id",

@@ -36,15 +36,13 @@ const AuthProvider = ({children}) => {
   }
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser)
-      setLoading(false)
-    })
-    
-    return () => {
-      unsubscribe()
-    }
-  }, [])
+  const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+    setUser(currentUser);
+    setLoading(false);
+  });
+
+  return () => unsubscribe();
+}, []);
 
   const authInfo = {
     createUser,
@@ -52,6 +50,7 @@ const AuthProvider = ({children}) => {
     signInGoogle,
     logOut,
     updateUser,
+    setUser,
     user,
     loading
   }

@@ -99,6 +99,37 @@ const ProductDetails = () => {
 
   const isSeller = user?.email === email;
 
+  const handleRemoveBid = (id, name) => {
+    console.log(id, name);
+    Swal.fire({
+      title: "Are you sure?",
+      text: `You won't be able to revert ${name}'s bid"`,
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!",
+    }).then((result) => {
+      if (result.isConfirmed)
+        fetch(`http://localhost:3000/bid/${id}`, {
+          method: "DELETE",
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            console.log(data);
+            Swal.fire({
+              title: "Deleted!",
+              text: `${name}'s bid  has been deleted.`,
+              icon: "success",
+            });
+          });
+          const remainingBids = bids.filter(bid => bid?._id !== id)
+
+          setBids(remainingBids)
+      //
+    });
+  };
+
   useEffect(() => {
     fetch(`http://localhost:3000/products/bids/${_id}`)
       .then((res) => res.json())
@@ -143,7 +174,7 @@ const ProductDetails = () => {
   return (
     <div className="bg-base-300 py-10">
       <div className=" max-w-7xl mx-auto">
-        <div className="grid grid-cols-12 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-5 p-3 lg:p0">
           <div className="col-span-5 space-y-3">
             <div className="p-3 bg-[#D9D9D9] rounded-md">
               <img
@@ -175,7 +206,7 @@ const ProductDetails = () => {
           </div>
           {/* right side details */}
           <div className="col-span-7 space-y-4">
-            <div className="space-y-1.5 px-2">
+            <div className="py-10 lg:py-0 space-y-1.5 px-2">
               <Link
                 to="/allProducts"
                 className="flex items-center gap-2 text-xl"
@@ -247,103 +278,108 @@ const ProductDetails = () => {
             </button>
           </div>
         </div>
-        {bids?.length ? isSeller && (
-          <div>
-            <h3 className="text-5xl text-[#001931] font-bold py-5">
-              Bids For This Products:{" "}
-              <span className="text-gradient">{bids.length}</span>
-            </h3>
-
-            {/* bids Table */}
-
+        {bids?.length ? (
+          isSeller && (
             <div>
-              <div className="overflow-x-auto">
-                <table className="table bg-amber-50 ">
-                  {/* head */}
-                  <thead>
-                    <tr>
-                      <th>SL No</th>
-                      <th>Product</th>
-                      <th>Seller</th>
-                      <th>Bid Price</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {/* row 1 */}
+              <h3 className="text-5xl text-[#001931] font-bold py-5">
+                Bids For This Products:{" "}
+                <span className="text-gradient">{bids.length}</span>
+              </h3>
 
-                    {bids.map((bid, index) => (
-                      <tr key={bid._id}>
-                        <th>
-                          <label>{index + 1}</label>
-                        </th>
-                        <td>
-                          <div className="flex items-center gap-3">
-                            <div className="avatar">
-                              <div className="mask mask-squircle h-12 w-12">
-                                <img
-                                  src={image}
-                                  alt="Avatar Tailwind CSS Component"
-                                />
-                              </div>
-                            </div>
-                            <div>
-                              <div className="font-bold"> {title}</div>
-                              <div className="text-sm opacity-50">
-                                ${price_min} - {price_max}
-                              </div>
-                            </div>
-                          </div>
-                        </td>
-                        <td>
-                          <div className="flex items-center gap-3">
-                            <div className="avatar">
-                              <div className="w-10 rounded-full">
-                                <img
-                                  alt="Seller Image not found"
-                                  src={bid?.buyer_image}
-                                />
-                              </div>
-                            </div>
-                            <div>
-                              <div className="font-bold">
-                                {" "}
-                                {bid?.buyer_name}
-                              </div>
-                              <div className="text-sm opacity-50">
-                                {bid?.buyer_email}
-                              </div>
-                            </div>
-                          </div>
-                        </td>
-                        <td>{bid?.bid_price}</td>
-                        <th className="">
-                          <div className="flex gap-3">
-                            <button
-                              onClick={() => handleAcceptBid(bid?._id)}
-                              disabled={status === "sold"}
-                              className="btn btn-outline btn-success"
-                            >
-                              Accept Offer
-                            </button>
-                            <button
-                              className="btn btn-outline btn-error"
-                              disabled={status === "sold"}
-                            >
-                              Reject Offer
-                            </button>
-                          </div>
-                        </th>
+              {/* bids Table */}
+
+              <div>
+                <div className="overflow-x-auto">
+                  <table className="table bg-amber-50 ">
+                    {/* head */}
+                    <thead>
+                      <tr>
+                        <th>SL No</th>
+                        <th>Product</th>
+                        <th>Buyer Name</th>
+                        <th>Bid Price</th>
+                        <th>Actions</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {/* row 1 */}
+
+                      {bids.map((bid, index) => (
+                        <tr key={bid._id}>
+                          <th>
+                            <label>{index + 1}</label>
+                          </th>
+                          <td>
+                            <div className="flex items-center gap-3">
+                              <div className="avatar">
+                                <div className="mask mask-squircle h-12 w-12">
+                                  <img
+                                    src={image}
+                                    alt="Avatar Tailwind CSS Component"
+                                  />
+                                </div>
+                              </div>
+                              <div>
+                                <div className="font-bold"> {title}</div>
+                                <div className="text-sm opacity-50">
+                                  ${price_min} - {price_max}
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+                          <td>
+                            <div className="flex items-center gap-3">
+                              <div className="avatar">
+                                <div className="w-10 rounded-full">
+                                  <img
+                                    alt="Seller Image not found"
+                                    src={bid?.buyer_image}
+                                  />
+                                </div>
+                              </div>
+                              <div>
+                                <div className="font-bold">
+                                  {" "}
+                                  {bid?.buyer_name}
+                                </div>
+                                <div className="text-sm opacity-50">
+                                  {bid?.buyer_email}
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+                          <td>{bid?.bid_price}</td>
+                          <th className="">
+                            <div className="flex gap-3">
+                              <button
+                                onClick={() => handleAcceptBid(bid?._id)}
+                                disabled={status === "sold"}
+                                className="btn btn-outline btn-success"
+                              >
+                                Accept Offer
+                              </button>
+                              <button
+                                onClick={() => handleRemoveBid(bid?._id,  bid?.buyer_name)}
+                                className="btn btn-outline btn-error"
+                                disabled={status === "sold"}
+                              >
+                                Reject Offer
+                              </button>
+                            </div>
+                          </th>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
-          </div>
-        ):
-       <p className="text-gradient text-center py-20 text-3xl font-bold">Bids not found</p>  
-      }
+          )
+        ) : (
+          <p className="text-gradient text-center py-20 text-3xl font-bold">
+            Bids not found
+          </p>
+        )}
       </div>
 
       <dialog ref={bidsModal} className="modal modal-bottom sm:modal-middle">
